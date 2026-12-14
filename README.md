@@ -2,12 +2,18 @@
 
 <p align="center">
   <a href="#quick-start"><strong>Quick start</strong></a> &nbsp; · &nbsp;
+  <a href="#chanter-coach">Chanter coach</a> &nbsp; · &nbsp;
   <a href="#example-update">Example update</a> &nbsp; · &nbsp;
   <a href="#what-stays-private">Privacy</a> &nbsp; · &nbsp;
   <a href="skills/aion-progress/SKILL.md">Read the skill</a>
 </p>
 
 Say **“Update my Aion spreadsheet”** with your quest visible. Codex matches the current Episode, records the objective in Google Sheets and highlights the row where you left off. You can also attach a cropped screenshot or type your progress.
+
+| Pick a skill | What you get | What you need |
+| :--- | :--- | :--- |
+| [Quest tracker](skills/aion-progress/SKILL.md) | A checklist with your current Episode highlighted | Google Sheets and a quest title or screenshot |
+| [Chanter coach](skills/aion-chanter/SKILL.md) | A point budget, one combo and the next upgrade | A cropped Skills panel or typed ranks |
 
 ## Quick start
 
@@ -36,6 +42,27 @@ Preview my AION 2 progress. Show what would change without editing the sheet.
 ```text
 Update my Aion spreadsheet.
 ```
+
+## Chanter coach
+
+Install this standalone skill if you play a Chanter. It works without Google Drive or game access.
+
+```text
+$skill-installer install https://github.com/munir-a-khan/aion-progress/tree/main/skills/aion-chanter
+```
+
+Open a new chat. Attach a crop of **K → Mastery**, or describe your base ranks and points.
+
+> Use $aion-chanter. I’m level 7 with two points, Dark Crush 2 and Onslaught 3. What do I buy and how do I practice?
+
+| Suggested upgrade | Cost | Left |
+| :--- | ---: | ---: |
+| Dark Crush 2 → 3 | 1 | 1 |
+| Onslaught 3 → 4 | 1 | 0 |
+
+Try **Impactful Crush → Dark Crush** within two seconds. If the follow-up stays gray, wait for its own cooldown before starting again.
+
+The coach includes a [rank-cost calculator](skills/aion-chanter/scripts/points.py) and [sourced upgrade notes](skills/aion-chanter/references/choices.md). The calculator checks the point budget. Confirm level requirements and equipped bonuses in the game before spending.
 
 ## Example update
 

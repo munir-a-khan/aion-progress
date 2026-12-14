@@ -1,0 +1,5 @@
+interface:
+  display_name: "AION 2 Chanter Coach"
+  short_description: "Spend skill points and learn your next combo"
+  brand_color: "#137A76"
+  default_prompt: "Use $aion-chanter to check my ranks, plan my next points and teach me one combo."
