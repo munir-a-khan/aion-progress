@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="#quick-start"><strong>Quick start</strong></a> &nbsp; · &nbsp;
+  <a href="#check-your-character-once">Python profile check</a> &nbsp; · &nbsp;
   <a href="#offline-snapshot">Offline snapshot</a> &nbsp; · &nbsp;
   <a href="#chanter-coach">Chanter coach</a> &nbsp; · &nbsp;
   <a href="#example-update">Example update</a> &nbsp; · &nbsp;
@@ -15,7 +16,31 @@ Say **“Update my Aion spreadsheet”** with your quest visible. Codex matches 
 | :--- | :--- | :--- |
 | [Quest tracker](skills/aion-progress/SKILL.md) | A checklist with your current Episode highlighted | Google Sheets and a quest title or screenshot |
 | [Chanter coach](skills/aion-chanter/SKILL.md) | A point budget, one combo and the next upgrade | A cropped Skills panel or typed ranks |
+| [One-time check](#check-your-character-once) | Save level, power, gear and learned ranks, then see changes | Python 3.10+ and a public Global profile |
 | [Offline snapshot](skills/aion-snapshot/SKILL.md) | Recall your last build or show only changes | Python 3.10+ and your own observations |
+
+## Check your character once
+
+**No AI account or model required.** [Download the ZIP](https://github.com/munir-a-khan/aion-progress/archive/refs/heads/main.zip), extract it and open `skills/aion-snapshot`. On Windows, install [Python 3.10+](https://www.python.org/downloads/) with Python on PATH and double-click **Check-Aion.cmd**. The first run asks for the English [Global Character Info](https://aion2.plaync.com/en-us/characters/index) link to your character. Copy the address after choosing your character. Press Enter for the default local profile name. Next time, just double-click.
+
+From a terminal in that folder, these commands work across platforms.
+
+```sh
+python scripts/check_once.py --setup
+python scripts/check_once.py
+python scripts/snapshot.py show --group skill
+```
+
+| Command option | What happens |
+| :--- | :--- |
+| No flags | One profile request and one equipment request, then a local save and a compact JSON summary |
+| `--human` | The same check with a readable list of changes |
+| `--stats-only` | One request for basic stats only |
+| `--preview` | Print parsed values without saving |
+
+The script exits after one run. A failed check leaves the previous snapshot intact. A changed or missing skill can reflect gear or a loadout change. History retains the last known value for fields omitted from later responses. Use preview for the current response alone. Quest objectives, unspent points and Google Sheets writes are outside this command.
+
+This optional Python implementation follows [nuriland/aion2-api](https://github.com/nuriland/aion2-api) ([MIT notice](skills/aion-snapshot/NOTICE-nuriland.txt)). The website interface is unofficial and may change or lag behind the game. NC authorization is unverified. Review [NC’s service terms](https://www.plaync.com/policy/service/game_en) before use. It sends the public character and server identifiers to NC without a login, browser cookies or game access. Keep `character.local.json` and the local database private.
 
 ## Offline snapshot
 
@@ -36,7 +61,7 @@ $skill-installer install https://github.com/munir-a-khan/aion-progress/tree/main
 | Character level | 12 | 13 |
 | Dark Crush | 4 | 5 |
 
-The skill reads your last saved observations. **Live sync is unavailable.** Supply new values or a fresh cropped screenshot to update them. A changed level or skill rank clears the previous unspent point count unless you record a new one.
+Saved lookups work offline. To refresh, ask “Check Aion once” after configuring the optional script, or supply new values or a fresh cropped screenshot. A changed level or skill rank clears the previous unspent point count unless you record a new one.
 
 <details>
 <summary>Run locally without Codex</summary>
