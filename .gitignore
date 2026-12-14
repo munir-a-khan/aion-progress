@@ -13,3 +13,7 @@ screenshots/
 private/
 .DS_Store
 Thumbs.db
+*.sqlite*
+*.db
+*.har
+__pycache__/

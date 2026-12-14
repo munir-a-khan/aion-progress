@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="#quick-start"><strong>Quick start</strong></a> &nbsp; · &nbsp;
+  <a href="#offline-snapshot">Offline snapshot</a> &nbsp; · &nbsp;
   <a href="#chanter-coach">Chanter coach</a> &nbsp; · &nbsp;
   <a href="#example-update">Example update</a> &nbsp; · &nbsp;
   <a href="#what-stays-private">Privacy</a> &nbsp; · &nbsp;
@@ -14,6 +15,46 @@ Say **“Update my Aion spreadsheet”** with your quest visible. Codex matches 
 | :--- | :--- | :--- |
 | [Quest tracker](skills/aion-progress/SKILL.md) | A checklist with your current Episode highlighted | Google Sheets and a quest title or screenshot |
 | [Chanter coach](skills/aion-chanter/SKILL.md) | A point budget, one combo and the next upgrade | A cropped Skills panel or typed ranks |
+| [Offline snapshot](skills/aion-snapshot/SKILL.md) | Recall your last build or show only changes | Python 3.10+ and your own observations |
+
+## Offline snapshot
+
+**Save your build once. Ask what changed without reopening the armory.** This optional skill keeps dated notes for each character. A skill-only lookup returns a short list of ranks, so Codex can skip rereading full screenshots on repeat questions.
+
+Install in Codex, then start a new chat.
+
+```text
+$skill-installer install https://github.com/munir-a-khan/aion-progress/tree/main/skills/aion-snapshot
+```
+
+1. **Save** — “Use $aion-snapshot to record level 12, Onslaught 5 and Dark Crush 4.”
+2. **Update** — “I reached 13 and raised Dark Crush to 5. Save that change.”
+3. **Compare** — “What changed since the previous save?”
+
+| Field | Before | After |
+| :--- | ---: | ---: |
+| Character level | 12 | 13 |
+| Dark Crush | 4 | 5 |
+
+The skill reads your last saved observations. **Live sync is unavailable.** Supply new values or a fresh cropped screenshot to update them. A changed level or skill rank clears the previous unspent point count unless you record a new one.
+
+<details>
+<summary>Run locally without Codex</summary>
+
+From the repository root, run these commands with Python 3.10 or newer. No packages or API keys are required.
+
+```sh
+python skills/aion-snapshot/scripts/snapshot.py record --source player --level 12 --skill "Onslaught=5" --skill "Dark Crush=4"
+python skills/aion-snapshot/scripts/snapshot.py record --source player --level 13 --skill "Dark Crush=5"
+python skills/aion-snapshot/scripts/snapshot.py show --group skill
+python skills/aion-snapshot/scripts/snapshot.py changes
+```
+
+Use `show` for all saved fields or select `stats`, `skill` or `gear` with `--group`. Add `--profile alt` before the command for a separate character. Each change is a pair of previous and new values. A missing value is unknown.
+
+The script stores unencrypted history in `%LOCALAPPDATA%\AionProgress\profiles.sqlite3` on Windows or `$XDG_DATA_HOME/AionProgress/profiles.sqlite3` elsewhere, defaulting to `~/.local/share/AionProgress/profiles.sqlite3`. Keep it private. Removing this file clears all local profiles and history. The script never connects to NC, reads browser sessions or accesses the game. When you use Codex, the requested output becomes part of the conversation.
+
+</details>
 
 ## Quick start
 

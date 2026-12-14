@@ -1,0 +1,5 @@
+interface:
+  display_name: "AION 2 Snapshot"
+  short_description: "Recall saved ranks and compare changes offline"
+  brand_color: "#147D76"
+  default_prompt: "Use $aion-snapshot to show my last recorded stats and the date of the observation."
