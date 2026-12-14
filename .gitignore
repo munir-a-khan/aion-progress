@@ -1,0 +1,15 @@
+# Keep personal progress, exports and credentials out of commits.
+.env*
+*.local.*
+*.xlsx
+*.csv
+*.json
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.log
+screenshots/
+private/
+.DS_Store
+Thumbs.db

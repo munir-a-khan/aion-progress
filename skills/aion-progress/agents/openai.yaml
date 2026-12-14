@@ -1,0 +1,6 @@
+interface:
+  display_name: "AION 2 Progress"
+  short_description: "Track AION 2 quests in Google Sheets on demand"
+  icon_large: "./assets/compass.svg"
+  brand_color: "#16847C"
+  default_prompt: "Use $aion-progress to preview the current Episode and the changes to my quest tracker."
